@@ -52,10 +52,22 @@ public final class JobRunner {
             List<String> argv = command.toArgv(config.pythonExecutable(), config.scriptPath());
 
             String jobId = UUID.randomUUID().toString();
+            /*
             Path logFile = request.projectDir()
-                    .resolve(LOG_DIR_NAME)
+                    .resolve("logs")
                     .resolve("job-" + jobId.substring(0, 8) + ".log");
             Files.createDirectories(logFile.getParent());
+            */
+
+            Files.createDirectories(request.projectDir());
+            Path jobLogDir = request
+                    .projectDir()
+                    .toAbsolutePath()
+                    .normalize()
+                    .getParent()
+                    .resolve("job-logs");
+            Files.createDirectories(jobLogDir);
+            Path logFile = jobLogDir.resolve("job-" + jobId.substring(0, 8) + ".log");
 
             ProcessBuilder builder = new ProcessBuilder(argv)
                     .directory(request.projectDir().toFile())
