@@ -197,6 +197,39 @@ class JobRunnerTest {
         assertFalse(ProcessHandle.of(handle.pid()).map(ProcessHandle::isAlive).orElse(false));
     }
 
+    @Test
+    void eleven_extraArgsArePassedToStubProcess(@TempDir Path tmp) {
+        Path project = tmp.resolve("projects/ksiazka");
+
+        JobHandle handle = runner(Map.of()).start(
+                org.dar316.job.JobRequest.of(JobType.PREPARE, project.resolve("source.epub"), project)
+                        .withExtraArgs("--request-delay", "0"));
+        JobResult result = handle.await();
+
+        assertEquals(JobStatus.SUCCEEDED, result.status());
+        List<String> argv = handle.argv();
+        int idx = argv.indexOf("--request-delay");
+        assertTrue(idx > 0, "extraArgs muszą trafić do argv: " + argv);
+        assertEquals("0", argv.get(idx + 1));
+        assertEquals(argv.size() - 2, idx, "extraArgs powinny być na końcu argv");
+    }
+
+    @Test
+    void twelve_invalidExtraArgsFailFastAndDoNotLeakProjectLock(@TempDir Path tmp) {
+        Path project = tmp.resolve("projects/ksiazka");
+        JobRunner runner = runner(Map.of());
+
+        org.dar316.job.JobRequest bad = org.dar316.job.JobRequest.of(JobType.PREPARE, project.resolve("source.epub"), project)
+                .withExtraArgs("--project-dir", tmp.resolve("inny").toString());
+
+        assertThrows(IllegalArgumentException.class, () -> runner.start(bad));
+        assertThrows(IllegalArgumentException.class, () -> runner.start(bad));
+
+        JobResult ok = runner.start(
+                org.dar316.job.JobRequest.of(JobType.PREPARE, project.resolve("source.epub"), project)).await();
+        assertEquals(JobStatus.SUCCEEDED, ok.status());
+    }
+
     private static JobRunner runner(Map<String, String> stubEnvironment) {
         Map<String, String> environment =
                 new LinkedHashMap<>(JobRunnerConfig.allowlistEnvironment(System.getenv()));
@@ -204,8 +237,8 @@ class JobRunnerTest {
         return new JobRunner(new JobRunnerConfig(python, stubPath(), environment, Duration.ofSeconds(30)));
     }
 
-    private static JobRequest request(JobType type, Path projectDir, Option... options) {
-        return JobRequest.of(type, projectDir.resolve("source.epub"), projectDir, options);
+    private static org.dar316.job.JobRequest request(JobType type, Path projectDir, Option... options) {
+        return org.dar316.job.JobRequest.of(type, projectDir.resolve("source.epub"), projectDir, options);
     }
 
     private static Path stubPath() {
@@ -262,4 +295,5 @@ class JobRunnerTest {
         }
         return values;
     }
+
 }

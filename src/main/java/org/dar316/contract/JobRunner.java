@@ -1,5 +1,7 @@
 package org.dar316.contract;
 
+import org.dar316.job.JobRequest;
+
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -36,7 +38,7 @@ public final class JobRunner {
         this.stateReader = Objects.requireNonNull(stateReader, "stateReader");
     }
 
-    public JobHandle start(JobRequest request) {
+    public JobHandle start(org.dar316.job.JobRequest request) {
         Objects.requireNonNull(request, "request");
 
         Path projectKey = request.projectDir().toAbsolutePath().normalize();
@@ -46,7 +48,7 @@ public final class JobRunner {
 
         try {
             TranslatorCommand command = new TranslatorCommand(
-                    request.type(), request.epub(), request.projectDir(), request.options());
+                    request.type(), request.epub(), request.projectDir(), request.options(), request.extraArgs());
             List<String> argv = command.toArgv(config.pythonExecutable(), config.scriptPath());
 
             String jobId = UUID.randomUUID().toString();
@@ -82,7 +84,7 @@ public final class JobRunner {
         }
     }
 
-    private void supervise(JobHandle handle, JobRequest request, Path projectKey) {
+    private void supervise(JobHandle handle, org.dar316.job.JobRequest request, Path projectKey) {
         JobResult result;
         try {
             Process process = handle.process();

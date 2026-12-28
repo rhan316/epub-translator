@@ -2,14 +2,18 @@ package org.dar316.contract;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public record TranslatorCommand(
         JobType type,
         Path epub,
         Path projectDir,
-        List<Option> options
+        List<Option> options,
+        List<String> extraArgs
 ) {
 
     public enum Option {
@@ -20,7 +24,7 @@ public record TranslatorCommand(
         NO_JSON_REPAIR("--no-json-repair"),
         NO_LLM_XML_REPAIR("--no-llm-xml-repair"),
         NO_XML_REPAIR_MODEL("--no-xml-repair-model"),
-        VERBOSE("-v");
+        VERBOSE("--verbose");
 
         private final String flag;
 
@@ -37,7 +41,8 @@ public record TranslatorCommand(
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(epub, "epub");
         Objects.requireNonNull(projectDir, "projectDir");
-        options = List.copyOf(Objects.requireNonNull(options));
+        options = List.copyOf(Objects.requireNonNull(options, "options"));
+        extraArgs = List.copyOf(Objects.requireNonNull(extraArgs, "extraArgs"));
 
         if (!projectDir.isAbsolute()) {
             throw new IllegalArgumentException("Katalog projektu musi być ścieżką absolutną: " + projectDir);
@@ -57,7 +62,8 @@ public record TranslatorCommand(
             throw new IllegalArgumentException("--resume i --retranslate wykluczają się (l. 3575–3576)");
         }
         if ((resume || retranslate) && !translating) {
-            throw new IllegalArgumentException("--resume/--retranslate mają znaczenie tylko dla --translate i --all: " + type);
+            throw new IllegalArgumentException(
+                    "--resume/--retranslate mają znaczenie tylko dla --translate i --all: " + type);
         }
         if (translating && !resume && !retranslate) {
             throw new IllegalArgumentException(
@@ -68,6 +74,13 @@ public record TranslatorCommand(
             throw new IllegalArgumentException(
                     "--allow-partial ma znaczenie tylko dla --build i --all (l. 3605, 3618): " + type);
         }
+
+        validateExtraArgs(extraArgs, options);
+    }
+
+    /** Konstruktor zachowujący dotychczasowe wywołania — bez extraArgs. */
+    public TranslatorCommand(JobType type, Path epub, Path projectDir, List<Option> options) {
+        this(type, epub, projectDir, options, List.of());
     }
 
     public List<String> scriptArgs() {
@@ -80,6 +93,7 @@ public record TranslatorCommand(
         for (Option option : options) {
             args.add(option.flag());
         }
+        args.addAll(extraArgs);
 
         return List.copyOf(args);
     }
@@ -95,5 +109,41 @@ public record TranslatorCommand(
         argv.addAll(scriptArgs());
 
         return List.copyOf(argv);
+    }
+
+    private static void validateExtraArgs(List<String> extraArgs, List<Option> options) {
+        Set<String> ownedByContract = new HashSet<>(TranslatorContracts.PRIMARY_ACTION_FLAGS);
+        ownedByContract.add(TranslatorContracts.FLAG_PROJECT_DIR);
+        ownedByContract.add(TranslatorContracts.FLAG_GENERATE_GLOSSARY);
+        ownedByContract.add(TranslatorContracts.FLAG_RESUME);
+        ownedByContract.add(TranslatorContracts.FLAG_RETRANSLATE);
+
+        Set<String> optionFlags = options.stream().map(Option::flag).collect(Collectors.toSet());
+        Set<String> seenFlags = new HashSet<>();
+
+        for (String arg : extraArgs) {
+            if (arg == null || arg.isBlank()) {
+                throw new IllegalArgumentException("extraArgs nie może zawierać pustych ani null argumentów");
+            }
+            if (!arg.startsWith("-")) {
+                continue; // wartość poprzedniego przełącznika
+            }
+            if (arg.matches("-\\d+(\\.\\d+)?")) {
+                continue; // liczba ujemna jako wartość, np. -1
+            }
+            if (!TranslatorContracts.KNOWN_SCRIPT_FLAGS.contains(arg)) {
+                throw new IllegalArgumentException("Nieznany lub błędny format przełącznika w extraArgs: " + arg);
+            }
+            if (ownedByContract.contains(arg)) {
+                throw new IllegalArgumentException(
+                        "Przełącznik " + arg + " jest zarządzany przez type/options/--project-dir, nie przez extraArgs");
+            }
+            if (optionFlags.contains(arg)) {
+                throw new IllegalArgumentException("Przełącznik " + arg + " został już podany przez Option");
+            }
+            if (!seenFlags.add(arg)) {
+                throw new IllegalArgumentException("Powtórzony przełącznik w extraArgs: " + arg);
+            }
+        }
     }
 }
