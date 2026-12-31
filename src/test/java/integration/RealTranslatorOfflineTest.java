@@ -84,7 +84,7 @@ class RealTranslatorOfflineTest {
         coreScript = found;
 
         wrapperScript = Path.of(Objects.requireNonNull(
-                        RealTranslatorOfflineTest.class.getResource("/translator-stub/offline_translator.py"),
+                        RealTranslatorOfflineTest.class.getResource("/resources/translator-stub/offline_translator.py"),
                         "Brak offline_translator.py na classpath (katalog translator-stub)")
                 .toURI()).toAbsolutePath();
 

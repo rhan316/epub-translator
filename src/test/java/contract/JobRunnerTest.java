@@ -244,7 +244,7 @@ class JobRunnerTest {
     private static Path stubPath() {
         try {
             Path script = Path.of(Objects.requireNonNull(
-                    JobRunnerTest.class.getResource("/translator-stub/fake_translator.py"),
+                    JobRunnerTest.class.getResource("/resources/translator-stub/fake_translator.py"),
                     "Brak translator-stub/fake_translator.py w zasobach").toURI()).toAbsolutePath();
             assertTrue(Files.isRegularFile(script.resolveSibling("schema.sql")),
                     "schema.sql musi leżeć obok fake_translator.py");
