@@ -4,6 +4,7 @@ target/
 !**/src/test/**/target/
 .kotlin
 /application-local.properties
+/data/
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
