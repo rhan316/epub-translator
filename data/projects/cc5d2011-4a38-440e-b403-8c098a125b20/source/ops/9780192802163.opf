@@ -1,0 +1,80 @@
+<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="p9780192802163" version="2.0">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf">
+<dc:title>Plato: A Very Short Introduction</dc:title>
+<dc:creator>Julia Annas</dc:creator>
+<dc:date>2003</dc:date>
+<dc:identifier id="p9780192802163">9780192802163</dc:identifier>
+<dc:format>120 pages</dc:format>
+<dc:coverage>CA</dc:coverage>
+<dc:coverage>Oxford</dc:coverage>
+<dc:type>Text</dc:type>
+<dc:language>en</dc:language>
+<dc:rights>All rights reserved.</dc:rights>
+<dc:publisher>OUP Oxford</dc:publisher>
+<meta content="cover-image" name="cover"/>
+<description xmlns="http://purl.org/dc/elements/1.1/">&lt;p&gt;This lively and accessible introduction to Plato focuses on the philosophy and argument of his writings, drawing the reader into Plato's way of doing philosophy, and the general themes of his thinking. This is not a book to leave the reader standing in the outer court of introduction and background information, but leads directly into Plato's argument. It looks at Plato as a thinker grappling with philosophical problems in a variety of ways, rather than a philosopher with a fully worked-out system. It includes a brief account of Plato's life and the various interpretations that have been drawn from the sparse remains of information. It stresses the importance of the founding of the Academy and the conception of philosophy as a subject. Julia Annas discusses Plato's style of writing: his use of the dialogue form, his use of what we today call fiction, and his philosophical transformation of myths. She also looks at his discussions of love and philosophy, his attitude to women,...</description>
+</metadata>
+<manifest>
+<item href="toc.ncx" id="ncx" media-type="application/x-dtbncx+xml"/>
+<item href="styles/9780192802163.css" id="stylesheet" media-type="text/css"/>
+<item href="images/9780192802163.jpg" id="cover-image" media-type="image/jpeg"/>
+<item href="fonts/CharisSILB.ttf" id="font1" media-type="application/x-font-ttf"/>
+<item href="fonts/CharisSILBI.ttf" id="font2" media-type="application/x-font-ttf"/>
+<item href="fonts/CharisSILI.ttf" id="font3" media-type="application/x-font-ttf"/>
+<item href="fonts/CharisSILR.ttf" id="font4" media-type="application/x-font-ttf"/>
+<item href="xhtml/cover.html" id="cover" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch00_halftitle.html" id="ch00_halftitle" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch00a_fm01.html" id="ch00a_fm01" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch00b_title.html" id="ch00b_title" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch00c_copyright.html" id="ch00c_copyright" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch00d_content.html" id="ch00d_content" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch00e_list.html" id="ch00e_list" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch01.html" id="ch01" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch02.html" id="ch02" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch03.html" id="ch03" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch04.html" id="ch04" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch05.html" id="ch05" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch06.html" id="ch06" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch07.html" id="ch07" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch08_reference.html" id="ch08_reference" media-type="application/xhtml+xml"/>
+<item href="xhtml/ch09_further.html" id="ch09_further" media-type="application/xhtml+xml"/>
+<item href="xhtml/index.html" id="index" media-type="application/xhtml+xml"/>
+<item href="images/pub.jpg" id="pub" media-type="image/jpeg"/>
+<item href="images/f0007-01.jpg" id="f0007-01" media-type="image/jpeg"/>
+<item href="images/f0016-01.jpg" id="f0016-01" media-type="image/jpeg"/>
+<item href="images/f0017-01.jpg" id="f0017-01" media-type="image/jpeg"/>
+<item href="images/f0022-01.jpg" id="f0022-01" media-type="image/jpeg"/>
+<item href="images/f0041-01.jpg" id="f0041-01" media-type="image/jpeg"/>
+<item href="images/f0044-01.jpg" id="f0044-01" media-type="image/jpeg"/>
+<item href="images/f0051-01.jpg" id="f0051-01" media-type="image/jpeg"/>
+<item href="images/f0063-01.jpg" id="f0063-01" media-type="image/jpeg"/>
+<item href="images/f0069-01.jpg" id="f0069-01" media-type="image/jpeg"/>
+<item href="images/f0080-01.jpg" id="f0080-01" media-type="image/jpeg"/>
+<item href="images/f0088-01.jpg" id="f0088-01" media-type="image/jpeg"/>
+<item href="images/f0089-01.jpg" id="f0089-01" media-type="image/jpeg"/>
+<item href="page-map.xml" id="map" media-type="application/oebps-page-map+xml"/>
+</manifest>
+<spine toc="ncx">
+<itemref idref="cover" linear="no"/>
+<itemref idref="ch00_halftitle"/>
+<itemref idref="ch00a_fm01"/>
+<itemref idref="ch00b_title"/>
+<itemref idref="ch00c_copyright"/>
+<itemref idref="ch00d_content"/>
+<itemref idref="ch00e_list"/>
+<itemref idref="ch01"/>
+<itemref idref="ch02"/>
+<itemref idref="ch03"/>
+<itemref idref="ch04"/>
+<itemref idref="ch05"/>
+<itemref idref="ch06"/>
+<itemref idref="ch07"/>
+<itemref idref="ch08_reference"/>
+<itemref idref="ch09_further"/>
+<itemref idref="index"/>
+</spine>
+	<guide>
+	<reference href="xhtml/ch00d_content.html" title="contents" type="toc"/>
+<reference href="xhtml/ch00a_fm01.html" title="Start here" type="start"/>
+	</guide>
+</package>

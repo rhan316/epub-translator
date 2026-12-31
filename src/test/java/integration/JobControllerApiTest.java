@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.dar316.EpubTranslatorApplication;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -40,7 +42,12 @@ public class JobControllerApiTest {
 
     private static final Path BASE_DIR = Path.of("target", "api-test-" + UUID.randomUUID());
     private static final Set<String> TERMINAL_STATUSES = Set.of(
-            "SUCCEEDED", "FAILED", "CANCELLED"
+            "SUCCEEDED",
+            "BLOCKED_GLOSSARY_REVIEW",
+            "FAILED",
+            "INTERRUPTED",
+            "CANCELLED",
+            "TIMED_OUT"
     );
 
     @Autowired
@@ -56,9 +63,39 @@ public class JobControllerApiTest {
         registry.add("app.translator-script", JobControllerApiTest::apiStubPath);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "../escape.xhtml",
+            "OEBPS/../../escape.xhtml",
+            "/tmp/escape.xhtml",
+            "OEBPS\\escape.xhtml"
+    })
+    void rejectsUnsafeArchiveEntry(String entryName) throws Exception {
+        var epub = new MockMultipartFile(
+                "file",
+                "book.epub",
+                "application/epub+zip",
+                zipWithEntry(entryName)
+        );
+
+        mvcPerformIsBadRequest(epub, "PREPARE");
+    }
+
+    @Test
+    void rejectsNonZipContent() throws Exception {
+        var epub = new MockMultipartFile(
+                "file",
+                "book.epub",
+                "application/epub+zip",
+                "This is not valid ZIP".getBytes(StandardCharsets.UTF_8)
+        );
+
+        mvcPerformIsBadRequest(epub, "PREPARE");
+    }
+
     @Test
     void uploadPrepareJobReturns202ThenReachesSucceeded() throws Exception {
-        MockMultipartFile epub = new MockMultipartFile(
+        var epub = new MockMultipartFile(
                 "file", "book.epub", "application/epub+zip", zipWith());
 
         MvcResult created = mvc.perform(multipart("/api/jobs")
@@ -83,6 +120,87 @@ public class JobControllerApiTest {
         mvc.perform(get("/api/jobs/{id}/download", jobId))
                 .andExpect(result -> assertTrue(result.getResponse().getStatus() == 404
                         || result.getResponse().getStatus() == 409));
+    }
+
+    @Test
+    void rejectsZipSlipEntry() throws Exception {
+        var epub = new MockMultipartFile(
+                "file",
+                "book.epub",
+                "application/epub+zip",
+                zipWithEntry("../escape.xhtml"));
+
+        mvcPerformIsBadRequest(epub, "PREPARE");
+    }
+
+    @Test
+    void rejectsTranslateWithoutResumeOrRetranslate() throws Exception {
+        var epub = new MockMultipartFile(
+                "file",
+                "book.epub",
+                "application/epub+zip",
+                zipWith()
+        );
+
+        mvcPerformIsBadRequest(epub, "TRANSLATE");
+    }
+
+    @Test
+    void rejectsFileWithoutEpubExtension() throws Exception {
+        var epub = new MockMultipartFile(
+                "file",
+                "book.zip",
+                "application/zip",
+                zipWith()
+        );
+
+        mvcPerformIsBadRequest(epub, "PREPARE");
+    }
+
+    @Test
+    void return404ForUnknownJob() throws Exception {
+        mvc.perform(get("/api/jobs/{id}/download", UUID.randomUUID()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void rejectsArchiveWithTooManyEntries() throws Exception {
+        var out = new ByteArrayOutputStream();
+
+        try(var zip = new ZipOutputStream(out)) {
+            for (int i = 0; i < 10_001; i++) {
+                zip.putNextEntry(new ZipEntry("OEBPS/file-" + i + ".xhtml"));
+                zip.closeEntry();
+            }
+        }
+
+        var epub = new MockMultipartFile(
+                "file",
+                "book.epub",
+                "application/epub+zip",
+                out.toByteArray()
+        );
+
+        mvcPerformIsBadRequest(epub, "PREPARE");
+    }
+
+    private static byte[] zipWithEntry(String entryName) throws IOException {
+        var out = new ByteArrayOutputStream();
+
+        try (var zip = new ZipOutputStream(out)) {
+            zip.putNextEntry(new ZipEntry(entryName));
+            zip.write("<p>Hello</p>".getBytes(StandardCharsets.UTF_8));
+            zip.closeEntry();
+        }
+
+        return out.toByteArray();
+    }
+
+    private void mvcPerformIsBadRequest(MockMultipartFile file, String paramType) throws Exception {
+        mvc.perform(multipart("/api/jobs")
+                        .file(file)
+                        .param("type", paramType))
+                .andExpect(status().isBadRequest());
     }
 
     private static String apiStubPath() {
@@ -154,8 +272,8 @@ public class JobControllerApiTest {
 
 
     private static byte[] zipWith() throws IOException {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        try (ZipOutputStream zip = new ZipOutputStream(out)) {
+        var out = new ByteArrayOutputStream();
+        try (var zip = new ZipOutputStream(out)) {
             zip.putNextEntry(new ZipEntry("OEBPS/ch1.xhtml"));
             zip.write("<p>Hello</p>".getBytes(StandardCharsets.UTF_8));
             zip.closeEntry();

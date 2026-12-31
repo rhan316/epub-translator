@@ -36,17 +36,17 @@ public class JobController {
         return service.list();
     }
     @GetMapping("/{jobId}")
-    public JobRecord get(@PathVariable String jobId) {
+    public JobRecord get(@PathVariable("jobId") String jobId) {
         return service.get(jobId);
     }
 
     @PostMapping("/{jobId}/cancel")
-    public ResponseEntity<JobRecord> cancel(@PathVariable String jobId) {
+    public ResponseEntity<JobRecord> cancel(@PathVariable("jobId") String jobId) {
         return ResponseEntity.accepted().body(service.cancel(jobId));
     }
 
     @GetMapping("/{jobId}/download")
-    public ResponseEntity<Resource> download(@PathVariable String jobId) {
+    public ResponseEntity<Resource> download(@PathVariable("jobId") String jobId) {
         var resource = service.download(jobId);
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION,

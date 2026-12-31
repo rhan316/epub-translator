@@ -1,0 +1,316 @@
+@font-face
+{
+    font-family: "Charis";
+    src: url(../fonts/CharisSILR.ttf);
+    font-style: normal;
+    font-weight: normal;
+}
+
+div.CoverFigure
+{
+margin: 0px;
+text-align: center;
+}
+
+@font-face
+{
+    font-family: "Charis";
+    src: url(../fonts/CharisSILB.ttf);
+    font-style: normal;
+    font-weight: bold;
+}
+@font-face
+{
+    font-family: "Charis";
+    src: url(../fonts/CharisSILI.ttf);
+    font-style: italic;
+    font-weight: normal;
+}
+@font-face
+{
+    font-family: "Charis";
+    src: url(../fonts/CharisSILBI.ttf);
+    font-style: italic;
+    font-weight: bold;
+}
+body
+{
+        margin-right: 2em;
+}
+svg
+{
+	width: 100%;
+	height: 98%;
+}
+.h1
+{
+	font-size: xx-large;
+	margin-top: .2em;
+	margin-bottom: .2em;
+	text-align: center;
+}
+.halftitle
+{
+	text-align: center;
+	margin-top: 2.5em;
+	margin-bottom: .5em;
+}
+.h2
+{
+	font-size: x-large;
+	margin-top: 1em;
+	margin-bottom: 2.6em;
+	text-indent: 0.01em;
+}
+.h3
+{
+	font-size: large;
+	margin-top: 1em;
+	margin-bottom: 1.0em;
+	text-indent: 0.01em;
+}
+.h3b
+{
+	font-size: large;
+	margin-top: 1em;
+	margin-bottom: 0.3em;
+	text-indent: 0.01em;
+}
+.nounder
+{
+	text-decoration: none;
+}
+.weblink
+{
+	text-decoration: underline;
+	color: #0000FF;
+	text-indent: 0.01em;
+}
+.border
+{
+	border-top: 0.1em solid;
+	border-bottom: 0.1em solid;
+	border-left: 0.1em solid;
+	border-right: 0.1em solid;
+	margin-top: 2.5em;
+	margin-bottom: 2.5em;
+	text-indent: 0.01em;
+}
+.noindent
+{
+	margin-top: 0.2em;
+	margin-bottom: .2em;
+	text-indent: 0.01em;
+}
+.table
+{
+	margin-top: 0.6em;
+	margin-bottom: .2em;
+	margin-left: 1.0em;
+	text-indent: 0.01em;
+}
+.tablea
+{
+	margin-top: 0.2em;
+	margin-bottom: .6em;
+	text-indent: 0.9em;
+	margin-left: 1.0em;
+}
+.center
+{
+	margin-top: .5em;
+	margin-bottom: .5em;
+	text-align: center;
+}
+.noindentb
+{
+	margin-top: 0.2em;
+	margin-bottom: .8em;
+	text-indent: 0.01em;
+}
+.noindentm
+{
+	margin-top: 0.6em;
+	margin-bottom: .8em;
+	text-indent: 0.01em;
+}
+.indenthanging
+{
+	margin-top: 0.2em;
+	margin-bottom: .2em;
+	text-indent: -0.9em;
+	margin-left: 0.9em;
+}
+.center1
+{
+	margin-top: 1.5em;
+	margin-bottom: .5em;
+	text-align: center;
+}
+.subtitle
+{
+	margin-top: .5em;
+	margin-bottom: .5em;
+	text-align: center;
+}
+.author
+{
+	margin-top: 0.2em;
+	margin-bottom: 1.0em;
+	text-align: center;
+}
+.publisher
+{
+	margin-top: 9.5em;
+	margin-bottom: .5em;
+	text-align: center;
+}
+.image
+{
+	margin-top: .8em;
+	margin-bottom: .5em;
+	text-indent: 0.01em;
+}
+.image1
+{
+	margin-top: .8em;
+	margin-bottom: .5em;
+	text-align: center;
+}
+.copyright
+{
+	margin-top: 0.1em;
+	margin-bottom: .1em;
+	text-indent: 0.001em;
+	text-align: center;
+}
+.copyright1
+{
+	margin-top: 0.4em;
+	margin-bottom: .1em;
+	text-indent: 0.001em;
+	text-align: center;
+}
+.indenti
+{
+	margin-top: 0.8em;
+	margin-bottom: .2em;
+	text-indent: 0.8em;
+}
+.noindenta
+{
+	margin-top: 1.0em;
+	margin-bottom: .2em;
+	text-indent: 0.01em;
+}
+.number
+{
+	margin-top: 1.0em;
+	margin-bottom: .2em;
+	text-indent: -0.8em;
+	margin-left: 1.2em;
+}
+.number1
+{
+	margin-top: 1.0em;
+	margin-bottom: .2em;
+	text-indent: 0.01em;
+}
+.numberi
+{
+	margin-top: 0.2em;
+	margin-bottom: .2em;
+	text-indent: -0.2em;
+	margin-left: 1.4em;
+}
+.sidebar
+{
+	margin-top: 0.7em;
+	margin-bottom: .2em;
+	margin-left: 1.5em;
+	text-indent: 0.01em;
+}
+.sidebar1
+{
+	margin-top: 0.9em;
+	margin-bottom: .5em;
+	margin-left: 1.5em;
+	text-indent: 0.01em;
+}
+.blockquote
+{
+	margin-top: 0.4em;
+	margin-bottom: .2em;
+	margin-left: 1.5em;
+	text-indent: 0.01em;
+}
+.blockquote1
+{
+	margin-top: 1.3em;
+	margin-bottom: .2em;
+	margin-left: 1.5em;
+	text-indent: 0.01em;
+}
+.right
+{
+	margin-top: 0.2em;
+	margin-bottom: 1.0em;
+	margin-left: 14em;
+	text-align: right;
+}
+.indentr
+{
+	margin-top: 0.2em;
+	margin-bottom: 1.0em;
+	margin-left: 6em;
+	text-indent: 0.01em;
+}
+.caption
+{
+	margin-top: 0.1em;
+	margin-bottom: 2.2em;
+	text-indent: 0.01em;
+}
+.indexmain
+{
+	margin-top: .2em;
+	margin-bottom: .2em;
+	text-indent: 0.01em;
+}
+.indexsub
+{
+	margin-top: .3em;
+	margin-bottom: .3em;
+	text-indent: 0.01em;
+}
+.noindenti
+{
+	margin-top: 0.8em;
+	margin-bottom: .2em;
+	text-indent: 0.01em;
+}
+.indenthangingv
+{
+	margin-top: 0.1em;
+	margin-bottom: 0.2em;
+	text-indent: 0.01em;
+}
+.indenthanging1v
+{
+	margin-top: 2em;
+	margin-bottom: 0.5em;
+	text-indent: 0.01em;
+        font-size: x-large;
+}
+.noindentvv
+{
+	margin-top: 1.5em;
+	margin-bottom: 0.5em;
+	text-indent: 0.01em;
+}
+.centervv
+{
+	margin-top: 1.5em;
+	margin-bottom: .5em;
+	text-align: center;
+}

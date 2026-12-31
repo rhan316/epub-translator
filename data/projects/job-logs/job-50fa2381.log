@@ -1,0 +1,5 @@
+22:52:30 | INFO     | Wczytano 0 terminów glosariusza.
+22:52:30 | INFO     | Nie trafią do modelu: tytuł lub autor książki=18, nota copyright=2, strona tytułowa/copyright (znacznik EPUB)=1; opisy alt: 1.
+22:52:30 | INFO     | Przygotowano projekt: 17 dokumentów, 1065 bloków tekstu, 15 opisów alt.
+22:52:30 | INFO     | Wykryte typy bloków: p=971, h3=64, head=17, h2=12, h1=1.
+22:52:30 | INFO     | Poprzedni projekt zachowano jako /home/dar316/Pulpit/spring/epub-translator/data/projects/cc5d2011-4a38-440e-b403-8c098a125b20.backup-20261231-225230-160862
